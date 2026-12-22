@@ -184,7 +184,7 @@ details summary{cursor:pointer;font-weight:800;font-size:14px}
 (()=>{
 'use strict';
 /* ====================== KONSTANTA RUMAH (cm) ====================== */
-const W=600, H=250, MID=300, DOOR=110;       // rumah 600x250, tembok tengah di x=300, pintu 110 cm
+const W=600, H=250, MID=300, DOOR=80;        // rumah 600x250, tembok tengah di x=300, pintu 80 cm
 const WINDOWS=[[375,415],[430,470],[485,525]];  // jendela/ventilasi di tembok atas
 const BOTTOM_OPEN=[375,525];                   // bukaan (pintu) tembok bawah
 const TILE={x:300,y:110,w:55,h:140};           // area keramik
@@ -322,7 +322,7 @@ function baseSVG(){
  // area ayunan pintu
  s+=`<path d="M${MID} 0 L${MID-DOOR} 0 A${DOOR} ${DOOR} 0 0 0 ${MID} ${DOOR} Z" fill="rgba(245,158,11,.10)" stroke="#e5a53a" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
  s+=`<line x1="${MID-DOOR}" y1="2" x2="${MID}" y2="2" stroke="#c0392b" stroke-width="3"/>`;
- s+=`<text class="wl" x="${MID-DOOR*0.45}" y="${DOOR*0.5}" fill="#b7791f" style="fill:#b7791f">ayunan pintu</text>`;
+ s+=`<text class="wl" x="${MID-DOOR*0.45}" y="${DOOR*0.5}" fill="#b7791f" style="fill:#b7791f">pintu ${DOOR} cm</text>`;
  // tembok
  const wc='#4a4458', sw=4;
  s+=`<g stroke="${wc}" stroke-width="${sw}" stroke-linecap="square" fill="none">`;
