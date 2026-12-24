@@ -1,6 +1,6 @@
 # Denah Rumah Kita 🏡
 
-Game interaktif untuk menggeser-geser perabot di denah rumah (6 m × 2,5 m) dan mengecek ukurannya.
+Game interaktif untuk menggeser-geser perabot di denah rumah (2 ruangan, masing-masing 225 × 330 cm) dan mengecek ukurannya.
 Satu file saja (`index.html`), tanpa server, tanpa internet, tanpa library.
 
 **Cara pakai:** buka `index.html` di browser (HP / laptop).
