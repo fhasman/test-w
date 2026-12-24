@@ -83,7 +83,7 @@ details summary{cursor:pointer;font-weight:800;font-size:14px}
 
 <div class="app">
   <div class="stage" id="stage">
-    <svg id="plan" xmlns="http://www.w3.org/2000/svg" viewBox="-35 -38 520 405">
+    <svg id="plan" xmlns="http://www.w3.org/2000/svg" viewBox="-35 -38 730 300">
       <style id="svgcss"></style>
       <defs>
         <pattern id="g10" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f1e7da" stroke-width=".35"/></pattern>
@@ -184,11 +184,11 @@ details summary{cursor:pointer;font-weight:800;font-size:14px}
 (()=>{
 'use strict';
 /* ====================== KONSTANTA RUMAH (cm) ====================== */
-const W=450, H=330, MID=225, DOOR=80;        // 2 ruangan @225x330, tembok tengah di x=225, pintu 80 cm
-const WINDOWS=[[262.5,302.5],[317.5,357.5],[372.5,412.5]];  // jendela/ventilasi di tembok atas
-const BOTTOM_OPEN=[262.5,412.5];                   // bukaan (pintu) tembok bawah
-const TILE={x:225,y:190,w:55,h:140};           // area keramik
-const KEY='denah-rumah-kita-v2';
+const W=660, H=225, MID=330, DOOR=80;        // 2 ruangan @ panjang 330 (kiri-kanan) x lebar 225, pintu 80 cm
+const WINDOWS=[[420,460],[475,515],[530,570]];  // jendela/ventilasi di tembok atas
+const BOTTOM_OPEN=[420,570];                   // bukaan (pintu) tembok bawah
+const TILE={x:330,y:85,w:55,h:140};           // area keramik
+const KEY='denah-rumah-kita-v3';
 
 const PAL={pink:'#ffc4d6',mint:'#b8ecd2',sky:'#bfe0ff',sun:'#ffe9a8',lav:'#dccbff',peach:'#ffd3b0',sage:'#d3e8b5',grey:'#e3e1ea',white:'#ffffff'};
 const TYPE_COL={bed:'pink',sofa:'lav',table:'sun',chair:'peach',fridge:'sky',cabinet:'mint',shelf:'sage',tv:'grey',washer:'sky',stove:'peach',round:'sage',rug:'lav',plain:'grey'};
@@ -218,18 +218,18 @@ function mk(name,type,x,y,w,d,o={}){const t=(o.rot||0)%2;return {id:uid(),name,t
 function defaults(){
  uidn=1;
  return [
-  mk('Rak Mainan','shelf',0,0,183,33,{rot:3}),
-  mk('Kasur','bed',35,130,160,200),
-  mk('Lemari','cabinet',145,85,42,80,{rot:1}),
-  mk('Kompor','stove',195,210,120,30,{rot:3}),
-  mk('Kabinet','cabinet',410,91.5,40,147),
-  mk('Meja Makan','table',260,130,120,70),
-  mk('Kursi','chair',260,105,50,50),
-  mk('Kursi','chair',330,105,50,50),
-  mk('Kursi','chair',260,175,50,50,{rot:2}),
-  mk('Kursi','chair',330,175,50,50,{rot:2}),
-  mk('Piring','round',272.5,152.5,25,25,{ov:1,round:1,color:'white'}),
-  mk('Piring','round',342.5,152.5,25,25,{ov:1,round:1,color:'white'})
+  mk('Rak Mainan','shelf',0,0,183,33),
+  mk('Kasur','bed',0,65,160,200,{rot:3}),
+  mk('Lemari','cabinet',288,85,42,80),
+  mk('Kompor','stove',210,195,120,30),
+  mk('Kabinet','cabinet',620,39,40,147),
+  mk('Meja Makan','table',442.5,77.5,120,70),
+  mk('Kursi','chair',442.5,52.5,50,50),
+  mk('Kursi','chair',512.5,52.5,50,50),
+  mk('Kursi','chair',442.5,122.5,50,50,{rot:2}),
+  mk('Kursi','chair',512.5,122.5,50,50,{rot:2}),
+  mk('Piring','round',455,100,25,25,{ov:1,round:1,color:'white'}),
+  mk('Piring','round',525,100,25,25,{ov:1,round:1,color:'white'})
  ];
 }
 /* serialisasi ringkas */
@@ -332,8 +332,8 @@ function baseSVG(){
  s+=`</g>`;
  // jendela
  for(const [a,b] of WINDOWS) s+=`<rect x="${a}" y="-4" width="${b-a}" height="4" fill="#bfe0ff" stroke="#3b82f6" stroke-width=".8"/>`;
- s+=`<text class="wl" x="337.5" y="-7">jendela / ventilasi</text>`;
- s+=`<rect x="${BOTTOM_OPEN[0]}" y="${H-1}" width="${BOTTOM_OPEN[1]-BOTTOM_OPEN[0]}" height="6" fill="#d9f2e1" stroke="#22a05a" stroke-width=".8"/><text class="wl" x="337.5" y="${H+11}">pintu</text>`;
+ s+=`<text class="wl" x="495" y="-7">jendela / ventilasi</text>`;
+ s+=`<rect x="${BOTTOM_OPEN[0]}" y="${H-1}" width="${BOTTOM_OPEN[1]-BOTTOM_OPEN[0]}" height="6" fill="#d9f2e1" stroke="#22a05a" stroke-width=".8"/><text class="wl" x="495" y="${H+11}">pintu</text>`;
  // dimensi rumah
  s+=hdim(0,MID,-20,MID)+hdim(MID,W,-20,W-MID)+hdim(0,W,H+22,W)+vdim(0,H,-18,H);
  return s;
@@ -474,8 +474,8 @@ function undo(){if(!hist.length)return;redoS.push(snapshot());restore(hist.pop()
 function redo(){if(!redoS.length)return;hist.push(snapshot());restore(redoS.pop());persist();render()}
 
 /* ====================== VIEW (zoom / pan) ====================== */
-let vb={x:-35,y:-38,w:520,h:405};
-const CW=520,CH=405,CX=-35,CY=-38;
+let vb={x:-35,y:-38,w:730,h:300};
+const CW=730,CH=300,CX=-35,CY=-38;
 const applyVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
 function fitView(){
  // sisakan ruang untuk tombol di atas dan bar aksi/status di bawah
@@ -620,7 +620,7 @@ function addItem(name,type,w,d,o={}){
  const it={id:uid(),name,type,w,d,rot:0,color:TYPE_COL[type]||'grey',ov:!!o.ov,round:!!o.round,cx:W/2,cy:H/2};
  const vc={x:clamp(vb.x+vb.w/2,w/2,W-w/2),y:clamp(vb.y+vb.h/2,d/2,H-d/2)};
  const cand=[];
- for(let dx=-220;dx<=220;dx+=10)for(let dy=-160;dy<=160;dy+=10)cand.push([dx,dy]);
+ for(let dx=-330;dx<=330;dx+=10)for(let dy=-110;dy<=110;dy+=10)cand.push([dx,dy]);
  cand.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b));
  let found=false;
  for(const [dx,dy] of cand){it.cx=r1(clamp(vc.x+dx,w/2,W-w/2));it.cy=r1(clamp(vc.y+dy,d/2,H-d/2));const s=issuesOf(it);if(!isBad(s)&&!s.door){found=true;break}}
